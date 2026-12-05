@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GlassBox: an evidence-first investment research committee | Shreyash Gondane</title>
+<meta name="description" content="A committee of AI analyst agents whose every number is a sourced claim, re-checked by a verification gate. Open source, research preview.">
+<link rel="canonical" href="https://shreyashgondane.com/lab/glassbox/about/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F7F7F4; --ink:#1B1D22; --text:#2C3038; --muted:#5B6270; --label:#6A7080;
+  --line:#DEDBD3; --chip:#E9E7E1; --accent:#B8431F; --accent-hover:#8F3215;
+  --serif:"Newsreader",Georgia,serif; --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--accent-hover)}
+article{max-width:76ch;margin:0 auto;padding:clamp(28px,6vw,72px) 16px 80px}
+.label{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+h1,h2{font-family:var(--serif);font-weight:600;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:12px 0 14px}
+h2{font-size:26px;line-height:1.25;margin:44px 0 10px}
+p{margin:0 0 14px}
+.meta{color:var(--muted);font-size:15px;margin-bottom:28px}
+.key{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:24px 0;font:21px/1.5 var(--serif);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:28px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats b{display:block;font:500 34px/1.1 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--label)}
+.table{overflow-x:auto;margin:16px 0 20px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--label)}
+td:first-child{white-space:nowrap}
+code{font:14px var(--mono);background:var(--chip);padding:1px 5px;border-radius:4px}
+pre{font:13.5px/1.6 var(--mono);background:var(--chip);padding:14px 16px;border-radius:6px;overflow-x:auto}
+ol,ul{padding-left:22px;margin:0 0 14px}
+li{margin-bottom:6px}
+.back{font-size:15px}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0 8px}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:#fff}
+.card h3{font:600 20px/1.3 var(--serif);margin:0 0 6px;color:var(--ink)}
+.card p{font-size:15px;margin:0 0 8px}
+.tag{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--label)}
+.st{font:500 12px var(--mono);white-space:nowrap}
+</style>
+</head>
+<body>
+<article>
+<p class="back"><a href="/lab/">← Lab</a></p>
+<div class="label">Lab · Tool · Open source (MIT)</div>
+<h1>GlassBox</h1>
+<p class="meta">An investment-research committee you can see through. Research preview, not investment advice.</p>
+
+<p class="key">Every number an analyst agent writes is a structured claim with a pointer into a hashed source snapshot, and a verification gate re-checks it before anything is published.</p>
+
+<h2>How the committee works</h2>
+<ul>
+<li><b>Analyst agents</b> write up a stock from stored data. Each figure becomes a claim with an exact source pointer.</li>
+<li><b>Snapshot store:</b> every data fetch is saved with a time and a hash, so agents only see what was known at decision time.</li>
+<li><b>Verification gate:</b> re-checks source match, point in time, staleness, snapshot integrity and units. It runs in shadow mode.</li>
+<li><b>Ledger:</b> calls go into an append-only, hash-chained record.</li>
+</ul>
+
+<h2>Models</h2>
+<p>The committee's default model is a Gemini Flash model. A router fails over to other providers (OpenRouter, Groq, Cerebras, GitHub Models, Qwen, DeepSeek, xAI or a local Ollama model) when one runs out of quota. That is failover, not a vote across models. Comparing committees across models is a planned direction, listed below, and has not been run.</p>
+
+<h2>Results so far</h2>
+<div class="stats">
+<div><b>550 / 550</b><span>planted errors of the checked kinds caught, on 287 production runs</span></div>
+<div><b>0 / 200</b><span>false alarms on unmodified or benign-change controls</span></div>
+<div><b>2.3%</b><span>of numbers in 534 analyst write-ups traced to no source (baseline audit)</span></div>
+</div>
+<p>The gate is tested on errors it was designed to catch. The design lists three known blind spots on purpose: a claim moved consistently to a wrong field, a snapshot rewritten together with its hash, and a reference to the wrong valid claim. See the <a href="https://github.com/Shreyasg13/glassbox-trading-agents/blob/e63bdf453ba61682883767d795130dcfd20d2c26/research/r2/RESULTS-2026-10-16.md">result</a> and the <a href="https://github.com/Shreyasg13/glassbox-trading-agents/blob/main/docs/s3/baseline.md">baseline audit</a>.</p>
+
+<h2>Planned, not yet run</h2>
+<ul>
+<li><b>Gate stress evaluation:</b> harsher and combined errors, with the blind spots reported next to the catch rates. It is registered before it runs.</li>
+<li><b>Multi-model committee:</b> the same committee on different models, compared on the same checks.</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><a href="/lab/glassbox/">Open the GlassBox app</a> (needs its API, which is offline at the moment)</li>
+<li><a href="https://github.com/Shreyasg13/glassbox-trading-agents">Repository</a> · <a href="https://github.com/Shreyasg13/glassbox-trading-agents/releases/tag/s3-part1">Release s3-part1</a> · <a href="https://github.com/Shreyasg13/glassbox-trading-agents/blob/main/CHANGELOG.md">Changelog</a></li>
+</ul>
+<p class="meta">The hosted demo is offline at the moment. The code, results and write-ups stay public.</p>
+
+<footer>Non-commercial research. Nothing here is investment advice, and nothing is for sale.</footer>
+</article>
+</body>
+</html>

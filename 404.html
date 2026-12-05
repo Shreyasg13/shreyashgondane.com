@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Shreyash Gondane</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:60ch;margin:12vh auto;padding:0 16px;color:#2C3038}a{color:#B8431F}</style>
+<script>
+// GlassBox is a static export: ids in /reports/<id> etc. are read client-side from one placeholder page, so deep links land here first.
+(function () {
+  var B = "/lab/glassbox/", p = location.pathname;
+  if (p.indexOf(B) !== 0) return;
+  var rest = p.slice(B.length).replace(/\/$/, "");
+  var routes = [/^(blog\/week)\/([^\/]+)$/, /^(admin\/agents)\/([^\/]+)$/, /^(admin\/orchestrations)\/([^\/]+)$/, /^(reports)\/([^\/]+)$/, /^(blog)\/([^\/]+)$/];
+  for (var i = 0; i < routes.length; i++) {
+    var m = rest.match(routes[i]);
+    if (m && m[2] !== "_" && m[2] !== "new") { location.replace(B + m[1] + "/_/?__v=" + encodeURIComponent(decodeURIComponent(m[2])) + location.hash); return; }
+  }
+})();
+</script></head>
+<body><h1>Page not found</h1><p><a href="/">Back to shreyashgondane.com</a> · <a href="/lab/">Lab</a></p></body></html>

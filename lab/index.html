@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab: studies, tools and open source | Shreyash Gondane</title>
+<meta name="description" content="Public studies, tools and open-source work on agent evaluation and verification, with the evidence behind each result.">
+<link rel="canonical" href="https://shreyashgondane.com/lab/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F7F7F4; --ink:#1B1D22; --text:#2C3038; --muted:#5B6270; --label:#6A7080;
+  --line:#DEDBD3; --chip:#E9E7E1; --accent:#B8431F; --accent-hover:#8F3215;
+  --serif:"Newsreader",Georgia,serif; --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--accent-hover)}
+article{max-width:76ch;margin:0 auto;padding:clamp(28px,6vw,72px) 16px 80px}
+.label{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+h1,h2{font-family:var(--serif);font-weight:600;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:12px 0 14px}
+h2{font-size:26px;line-height:1.25;margin:44px 0 10px}
+p{margin:0 0 14px}
+.meta{color:var(--muted);font-size:15px;margin-bottom:28px}
+.key{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:24px 0;font:21px/1.5 var(--serif);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:28px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats b{display:block;font:500 34px/1.1 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--label)}
+.table{overflow-x:auto;margin:16px 0 20px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--label)}
+td:first-child{white-space:nowrap}
+code{font:14px var(--mono);background:var(--chip);padding:1px 5px;border-radius:4px}
+pre{font:13.5px/1.6 var(--mono);background:var(--chip);padding:14px 16px;border-radius:6px;overflow-x:auto}
+ol,ul{padding-left:22px;margin:0 0 14px}
+li{margin-bottom:6px}
+.back{font-size:15px}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0 8px}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:#fff}
+.card h3{font:600 20px/1.3 var(--serif);margin:0 0 6px;color:var(--ink)}
+.card p{font-size:15px;margin:0 0 8px}
+.tag{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--label)}
+.st{font:500 12px var(--mono);white-space:nowrap}
+</style>
+</head>
+<body>
+<article>
+<p class="back"><a href="/">← Shreyash Gondane</a></p>
+<div class="label">Lab</div>
+<h1>Studies, tools and open source</h1>
+<p class="meta">Agent evaluation and verification. Every result links to the evidence it rests on; negative and preliminary results are listed as such.</p>
+
+<h2>Studies</h2>
+<div class="table"><table>
+<tr><th>ID</th><th>Question</th><th>Result so far</th><th>Status</th><th>Evidence</th></tr>
+<tr><td>R1</td><td>Does a reviewer, memory window or self-check round raise a coding agent's success rate?</td><td>Design frozen 15 Oct 2026; replicate block 1 running</td><td class="st">Active</td><td><a href="https://github.com/harbor-framework/harbor/pull/3593">Harbor PR #3593</a></td></tr>
+<tr><td>R2</td><td>Does a verification gate catch planted numeric errors in agent write-ups?</td><td>550/550 planted errors of the checked kinds caught; 0 false alarms on 200 controls</td><td class="st">Done (shadow mode)</td><td><a href="https://github.com/Shreyasg13/glassbox-trading-agents/blob/e63bdf453ba61682883767d795130dcfd20d2c26/research/r2/RESULTS-2026-10-16.md">Result</a></td></tr>
+<tr><td>R3</td><td>Can judges and rule checks catch reward hacking in agent traces?</td><td>Development round only: judge caught 2/12 planted reads, rule check 12/12 but 0/12 planted answer keys</td><td class="st">Preliminary</td><td><a href="/research/r3-auditor-calibration.html">Note</a></td></tr>
+<tr><td>TB2</td><td>Do Terminal-Bench tasks pass their own reference solution?</td><td>8 of 65 TB 2.0 tasks fail; TB 2.1 fixes 3, 4 still fail</td><td class="st">Done</td><td><a href="/research/tb2-oracle-audit.html">Note</a></td></tr>
+<tr><td>W1</td><td>How do superhuman benchmark scores compare with human adaptation?</td><td>Preprint, not peer-reviewed; DOI 10.5281/zenodo.23050143</td><td class="st">Done</td><td><a href="/papers/Gondane_2026_Superhuman_Scores_SubHuman_Adaptation.pdf">PDF</a> · <a href="/research/machine-vs-human-minds.html">Companion</a></td></tr>
+</table></div>
+
+<h2>Tools</h2>
+<div class="grid">
+<div class="card"><span class="tag">Open source · MIT</span><h3>GlassBox</h3><p>Evidence-first multi-agent investment research: sourced claims, a verification gate and a hash-chained ledger. Research preview, not investment advice. Renaming is under consideration.</p><a href="https://github.com/Shreyasg13/glassbox-trading-agents">Repository</a> · <a href="https://github.com/Shreyasg13/glassbox-trading-agents/releases/tag/s3-part1">Release s3-part1</a></div>
+<div class="card"><span class="tag">Open source</span><h3>Harbor contributions</h3><p>Harness work for the agent-harness study, run through the Harbor evaluation framework.</p><a href="https://github.com/harbor-framework/harbor/pull/3593">PR #3593</a></div>
+</div>
+
+<h2>Papers and record</h2>
+<ul>
+<li><a href="/papers/Gondane_2026_Superhuman_Scores_SubHuman_Adaptation.pdf">Superhuman Scores, Sub-Human Adaptation</a> (preprint)</li>
+<li><a href="/#record">Track record</a> · <a href="/record.xml">Atom feed</a> · <a href="https://orcid.org/0009-0006-4282-4800">ORCID</a> · <a href="https://github.com/Shreyasg13">GitHub</a></li>
+</ul>
+
+<footer>Non-commercial research. Nothing here is investment advice, and nothing is for sale.</footer>
+</article>
+</body>
+</html>

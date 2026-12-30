@@ -4,7 +4,7 @@
 4:I[51005,["643","static/chunks/643-4a1511b108872c91.js","7177","static/chunks/app/layout-cf813d00af45b170.js"],"QueryProvider"]
 5:I[9766,[],""]
 6:I[98924,[],""]
-7:I[5426,["8974","static/chunks/app/page-617d0d2bf878a7da.js"],"default"]
+7:I[5426,["8974","static/chunks/app/page-9c29dfe7e90ff67f.js"],"default"]
 8:I[24431,[],"OutletBoundary"]
 a:I[15278,[],"AsyncMetadataOutlet"]
 c:I[24431,[],"ViewportBoundary"]
